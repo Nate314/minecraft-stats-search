@@ -149,7 +149,7 @@ public abstract class StatsScreenMixin extends Screen {
 		boolean onItemsTab = current instanceof StatisticsTabAccessor st
 				&& st.statssearch$getList() == this.statssearch$itemsList;
 		for (AbstractWidget button : this.statssearch$headerButtons) {
-			button.visible = onItemsTab;
+			button.setVisible(onItemsTab);
 			button.active = onItemsTab;
 		}
 	}
