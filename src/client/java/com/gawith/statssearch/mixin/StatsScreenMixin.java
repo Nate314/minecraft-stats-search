@@ -50,8 +50,8 @@ public abstract class StatsScreenMixin extends Screen {
 	@Unique private static final int HEADER_STRIP_HEIGHT = 22;
 	@Unique private static final int HEADER_BTN_Y_OFFSET = 3;
 	// HeaderEntry.extractContent positions each button at contentX + getColumnX(i) - 18,
-	// where contentX = rowLeft + Entry.CONTENT_PADDING (4). That combines to rowLeft - 14.
-	@Unique private static final int HEADER_BTN_X_OFFSET = -14;
+	// where contentX = rowLeft + Entry.CONTENT_PADDING (2). That combines to rowLeft - 16.
+	@Unique private static final int HEADER_BTN_X_OFFSET = -16;
 
 	@Shadow private MenuTabBar tabNavigationBar;
 	@Shadow @org.spongepowered.asm.mixin.Final private HeaderAndFooterLayout layout;
@@ -149,7 +149,7 @@ public abstract class StatsScreenMixin extends Screen {
 		boolean onItemsTab = current instanceof StatisticsTabAccessor st
 				&& st.statssearch$getList() == this.statssearch$itemsList;
 		for (AbstractWidget button : this.statssearch$headerButtons) {
-			button.visible = onItemsTab;
+			button.setVisible(onItemsTab);
 			button.active = onItemsTab;
 		}
 	}
